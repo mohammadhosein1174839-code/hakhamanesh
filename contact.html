@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پیوست با ما | Heritage Luxury</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glyph" style="top: 25%; right: 12%;">𐎠</div>
+    </div>
+
+    <!-- هدر سایت -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">HERITAGE</div>
+            <ul class="nav-links">
+                <li><a href="index.html">سرا</a></li>
+                <li><a href="shop.html">سرای هنر</a></li>
+                <li><a href="contact.html" class="active">پیوست با ما</a></li>
+            </ul>
+            <div class="cart-wrapper" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+        </nav>
+    </header>
+
+    <!-- فرم تماس -->
+    <main style="max-width: 650px; margin: 160px auto 80px auto; padding: 45px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
+        <h1 style="color: var(--gold); text-align: center; margin-bottom: 15px; font-size: 2.2rem;">ارتباط با دربار امپراتوری</h1>
+        <p style="text-align: center; opacity: 0.75; margin-bottom: 35px; font-size: 1rem;">پرسش‌ها، پیشنهادات یا سفارشات اختصاصی خود را به دپارتمان مرکزی برسانید.</p>
+        
+        <form onsubmit="event.preventDefault(); alert('پیام شما با موفقیت به دربار رسید. سپاس از همراهی شما.');">
+            <div style="margin-bottom: 22px;">
+                <label style="display: block; margin-bottom: 8px; color: var(--gold); font-weight: bold;">نام و نام خانوادگی</label>
+                <input type="text" placeholder="مثلاً: کوروش بزرگ" required style="width: 100%; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff; font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 22px;">
+                <label style="display: block; margin-bottom: 8px; color: var(--gold); font-weight: bold;">رایانامه (ایمیل)</label>
+                <input type="email" placeholder="example@heritage.com" required style="width: 100%; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff; font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 8px; color: var(--gold); font-weight: bold;">پیام شما</label>
+                <textarea rows="5" placeholder="پیام خود را اینجا بنویسید..." required style="width: 100%; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff; font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">ارسال پیام به دربار</button>
+        </form>
+    </main>
+
+    <!-- پنل سبد خرید -->
+    <div id="side-cart" class="cart-panel">
+        <div class="cart-header">
+            <h3>سبد خرید سلطنتی</h3>
+            <span onclick="toggleCart()" style="cursor:pointer; font-size: 1.3rem; color: var(--gold);">✕</span>
+        </div>
+        <div id="cart-items-list" class="cart-items-list"></div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold; font-size: 1.1rem;">
+                <span>جمع کل:</span>
+                <span id="cart-total-amount" style="color: var(--gold);">0 تومان</span>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="alert('انتقال به درگاه پرداخت امن دربار...')">پرداخت نهایی سفارش</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سرا | Heritage Luxury</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glyph" style="top: 15%; right: 8%;">𐎭</div>
+        <div class="glyph" style="top: 55%; left: 10%;">𐎠</div>
+        <div class="glyph" style="top: 80%; right: 15%;">𐎡</div>
+    </div>
+
+    <!-- هدر سایت -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">HERITAGE</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">سرا</a></li>
+                <li><a href="shop.html">سرای هنر</a></li>
+                <li><a href="contact.html">پیوست با ما</a></li>
+            </ul>
+            <div class="cart-wrapper" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+        </nav>
+    </header>
+
+    <!-- بخش اصلی (Hero) -->
+    <main>
+        <section class="hero">
+            <h1>امپراتوری اصالت و هنر</h1>
+            <p>مجموعه‌ای انحصاری از پوشاک فاخر با الهام از باشکوه‌ترین دوران تاریخ باستان ایران زمین.</p>
+            <a href="shop.html" class="btn-primary" style="text-decoration: none; display: inline-block;">ورود به سرای هنر</a>
+        </section>
+
+        <!-- بخش معرفی نوع دوخت، پارچه و اصالت ساخت -->
+        <section class="features-section">
+            <h2 style="text-align: center; color: var(--gold); font-size: 2.2rem; margin-bottom: 20px; text-shadow: 0 0 10px rgba(223,177,91,0.3);">معماری دوخت و اصالت پارچه دربار</h2>
+            <p style="text-align: center; color: #aaa; max-width: 700px; margin: 0 auto 30px auto;">هر لباس در Heritage Luxury تنها یک پوشش نیست، بلکه شاهکاری از هنر دست و فناوری مدرن نساجی است.</p>
+            
+            <div class="craft-grid">
+                <div class="craft-card">
+                    <h3>🧵 نوع دوخت و قالب (Tailoring)</h3>
+                    <p>دوخت دو‌سوزنه تقویتی با الگوهای ارگونومیک مدرن؛ طراحی شده به گونه‌ای که هم‌زمان آزادی عمل کامل و ایستایی کاملاً رسمی و شکیل بر روی بدن داشته باشد.</p>
+                </div>
+                <div class="craft-card">
+                    <h3>🌿 الیاف پنبه اعلا (Pure Cotton)</h3>
+                    <p>استفاده از ۱۰۰ درصد پنبه ارگانیک مرغوب و شسته شده (Pre-shrunk)؛ نرم، لطیف، ضد حساسیت و تنفس‌پذیر برای بالاترین سطح راحتی در تمام فصول.</p>
+                </div>
+                <div class="craft-card">
+                    <h3>⚜️ چاپ متالیک و زری‌دوزی</h3>
+                    <p>بهره‌گیری از فناوری چاپ پیشرفته با نشان‌های طلایی و متالیک ثابت؛ مقاوم در برابر شست‌وشوهای مکرر با حفظ درخشش و اصالت طرح‌های باستانی.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- پنل سبد خرید -->
+    <div id="side-cart" class="cart-panel">
+        <div class="cart-header">
+            <h3>سبد خرید سلطنتی</h3>
+            <span onclick="toggleCart()" style="cursor:pointer; font-size: 1.3rem; color: var(--gold);">✕</span>
+        </div>
+        <div id="cart-items-list" class="cart-items-list"></div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold; font-size: 1.1rem;">
+                <span>جمع کل:</span>
+                <span id="cart-total-amount" style="color: var(--gold);">0 تومان</span>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="alert('انتقال به درگاه پرداخت امن دربار...')">پرداخت نهایی سفارش</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

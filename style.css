@@ -1,0 +1,394 @@
+:root {
+    --bg-dark: #070110;
+    --bg-card: rgba(20, 6, 42, 0.85);
+    --gold: #dfb15b;
+    --gold-light: #fce3a7;
+    --crimson: #800000;
+    --ivory: #f8f6f0;
+    --glass-border: rgba(223, 177, 91, 0.25);
+    --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tahoma', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--ivory);
+    overflow-x: hidden;
+    line-height: 1.8;
+    direction: rtl;
+}
+
+/* نمادهای باستانی پویا هنگام اسکرول */
+.background-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.glyph {
+    position: absolute;
+    color: rgba(223, 177, 91, 0.12); /* کمی واضح‌تر */
+    font-size: 8rem; /* کوچک‌تر و متناسب‌تر */
+    filter: blur(1px);
+    user-select: none;
+    transition: transform 0.1s ease-out; /* حرکت نرم هنگام اسکرول */
+}
+.main-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(7, 1, 16, 0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+
+    
+    /* --- Dynamic Island Header Style --- */
+.site-header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: auto;
+    min-width: 300px;
+    max-width: 90%;
+}
+
+.header-container {
+    background: rgba(7, 1, 16, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--royal-gold);
+    border-radius: 40px; /* حالت کپسولی */
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* انیمیشن حالت پرشی */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+}
+
+/* حالت تعریفی وقتی سبد خرید باز است (شبیه به باز شدن Dynamic Island) */
+.header-container.is-expanded {
+    max-width: 800px;
+    border-radius: 25px;
+    padding: 20px 40px;
+}
+
+.logo-box h1 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+/* وقتی سبد خرید باز است، منو را مخفی می‌کنیم تا تمرکز روی سبد باشد */
+.header-container.is-expanded .nav-links {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+/* انیمیشن برای دکمه سبد خرید */
+#cart-toggle-btn {
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+}
+
+/* استایل برای وقتی که سبد خرید باز می‌شود */
+.header-container.cart-active {
+    background: var(--imperial-purple);
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 0 0 20px 20px;
+    top: 0;
+}
+
+
+
+.navbar {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(223, 177, 91, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--ivory);
+    font-size: 1rem;
+    transition: var(--transition);
+    opacity: 0.8;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+    opacity: 1;
+    text-shadow: 0 0 10px var(--gold);
+}
+
+.cart-wrapper {
+    cursor: pointer;
+    font-size: 1.5rem;
+    position: relative;
+    transition: var(--transition);
+}
+
+.cart-wrapper:hover {
+    transform: scale(1.1);
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background: var(--crimson);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(128,0,0,0.8);
+}
+
+/* هیرو سشن */
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: radial-gradient(circle, rgba(20, 6, 42, 0.8) 0%, rgba(7, 1, 16, 1) 100%);
+}
+
+.hero h1 {
+    font-size: 3.8rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(223, 177, 91, 0.4);
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    opacity: 0.85;
+    margin-bottom: 30px;
+}
+
+/* بخش‌های محتوایی و ویژگی‌ها */
+.features-section {
+    padding: 50px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.craft-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.craft-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(223, 177, 91, 0.15);
+}
+
+.craft-card h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.craft-card p {
+    color: #ccc;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* کارت‌های محصولات */
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(223, 177, 91, 0.15);
+}
+
+.product-img-wrapper {
+    height: 380px;
+    overflow: hidden;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 30px;
+    text-align: center;
+}
+
+.product-info h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+.product-info p {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.7;
+    font-style: italic;
+    min-height: 70px;
+}
+
+/* دکمه اصلی */
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--bg-dark);
+    border: none;
+    padding: 14px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(223, 177, 91, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(223, 177, 91, 0.5);
+}
+
+/* سبد خرید کشویی */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 420px;
+    height: 100%;
+    background: #0c021b;
+    border-left: 1px solid var(--gold);
+    z-index: 2000;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-shadow: -15px 0 40px rgba(0,0,0,0.7);
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-header h3 {
+    color: var(--gold);
+    font-size: 1.4rem;
+}
+
+.cart-items-list {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.cart-item-controls button {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.cart-item-controls button:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+.cart-footer {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
